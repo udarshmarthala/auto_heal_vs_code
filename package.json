@@ -1,0 +1,138 @@
+{
+  "name": "autoheal-vscode",
+  "displayName": "Auto-Heal",
+  "description": "Automatically detects runtime errors in your terminal and suggests AI fixes inline — powered by Claude Code on your own account.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-publisher-id/autoheal-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-publisher-id/autoheal-vscode/issues"
+  },
+  "homepage": "https://github.com/your-publisher-id/autoheal-vscode#readme",
+  "engines": {
+    "vscode": "^1.93.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers",
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "claude",
+    "anthropic",
+    "auto-fix",
+    "debugging",
+    "errors",
+    "runtime",
+    "python",
+    "javascript",
+    "typescript"
+  ],
+  "galleryBanner": {
+    "color": "#1f1f1f",
+    "theme": "dark"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "autoheal.runAndWatch",
+        "title": "Auto-Heal: Run & Watch for Errors",
+        "icon": "$(play)"
+      },
+      {
+        "command": "autoheal.acceptFix",
+        "title": "Auto-Heal: Accept Fix"
+      },
+      {
+        "command": "autoheal.rejectFix",
+        "title": "Auto-Heal: Dismiss Fix"
+      },
+      {
+        "command": "autoheal.showOutput",
+        "title": "Auto-Heal: Show Output Log"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "autoheal.acceptFix",
+        "key": "enter",
+        "when": "autoheal.fixReady && !editorTextFocus"
+      },
+      {
+        "command": "autoheal.rejectFix",
+        "key": "escape",
+        "when": "autoheal.fixReady"
+      },
+      {
+        "command": "autoheal.runAndWatch",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      }
+    ],
+    "configuration": {
+      "title": "Auto-Heal",
+      "properties": {
+        "autoheal.maxRetries": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Maximum fix attempts on the same file before Auto-Heal stops."
+        },
+        "autoheal.autoAccept": {
+          "type": "boolean",
+          "default": false,
+          "description": "Apply fixes automatically without showing a confirmation panel. Use with caution."
+        },
+        "autoheal.languages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["python", "javascript", "typescript"],
+          "description": "Languages whose runtime errors will trigger Auto-Heal."
+        },
+        "autoheal.timeoutMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 5000,
+          "description": "Timeout (ms) for a single Claude Code repair request."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "test": "TS_NODE_TRANSPILE_ONLY=true mocha",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-code": "^1.0.0",
+    "diff": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/chai": "^4.3.16",
+    "@types/diff": "^5.2.1",
+    "@types/mocha": "^10.0.7",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.93.0",
+    "@vscode/vsce": "^2.0.0",
+    "chai": "^4.4.1",
+    "mocha": "^10.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.0.0"
+  }
+}
